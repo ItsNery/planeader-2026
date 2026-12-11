@@ -106,7 +106,7 @@ class DocumentoSubcomiteController extends Controller
      */
     public function create()
     {
-        $tiposDocumentos = ['Informe', 'Acta', 'Programa'];
+        $tiposDocumentos = ['Informe', 'Acta', 'Programa', 'Minuta'];
         $subcomites = Subcomite::with('planestatal')->get()->groupBy('planestatal_id');
         return view('panel-documentos-subcomites.form', compact('tiposDocumentos', 'subcomites'));
     }
@@ -201,7 +201,7 @@ class DocumentoSubcomiteController extends Controller
     public function edit($id)
     {
         $DocumentoSubcomite = DocumentoSubcomite::findOrFail($id);
-        $tiposDocumentos = ['Informe', 'Acta', 'Programa'];
+        $tiposDocumentos = ['Informe', 'Acta', 'Programa', 'Minuta'];
         $subcomites = Subcomite::with('planestatal')->get()->groupBy('planestatal_id');
         return view('panel-documentos-subcomites.form', compact('DocumentoSubcomite', 'tiposDocumentos', 'subcomites'));
     }
