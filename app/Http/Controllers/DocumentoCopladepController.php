@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Models\DocumentoCopladep;
@@ -25,7 +26,7 @@ class DocumentoCopladepController extends Controller
      */
     public function index()
     {
-        $documentosCopladep = DocumentoCopladep::orderBy('anio', 'desc')->orderBy('created_at', 'desc')->get(); 
+        $documentosCopladep = DocumentoCopladep::orderBy('anio', 'desc')->orderBy('created_at', 'desc')->get();
         return view('panel-documentos-copladep.index', compact('documentosCopladep'));
     }
 
@@ -53,10 +54,10 @@ class DocumentoCopladepController extends Controller
      */
     public function store(Request $request)
     {
-        $currentYear = date('Y');
+        $anioMaximo = now()->addYear()->year;
         $this->validate($request, [
             'nombre' => 'required|string',
-            'anio' => 'required|digits:4|integer|min:2010|max:' . $currentYear,
+            'anio' => 'required|digits:4|integer|min:2010|max:' . $anioMaximo,
             'ruta_documento' => 'required|mimes:pdf|max:51200',
             'tipo_documento' => 'required',
             'publicado' => 'nullable|boolean'
@@ -68,7 +69,7 @@ class DocumentoCopladepController extends Controller
             'anio.digits' => 'El año debe tener exactamente cuatro dígitos',
             'anio.integer' => 'El año debe ser un número entero',
             'anio.min' => 'El año no puede ser menor a 2010',
-            'anio.max' => 'El año no puede ser mayor al año actual',
+            'anio.max' => 'El año no puede ser mayor a ' . $anioMaximo,
 
             'ruta_documento.required' => 'No ha elegido un archivo',
             'ruta_documento.mimes' => 'El archivo debe ser PDF (Formato de documento portátil)',
@@ -139,10 +140,10 @@ class DocumentoCopladepController extends Controller
      */
     public function update(Request $request, $id)
     {
-        $currentYear = date('Y');
+        $anioMaximo = now()->addYear()->year;
         $this->validate($request, [
             'nombre' => 'required|string',
-            'anio' => 'required|digits:4|integer|min:2010|max:' . $currentYear,
+            'anio' => 'required|digits:4|integer|min:2010|max:' . $anioMaximo,
             'ruta_documento' => 'mimes:pdf|max:51200',
             'tipo_documento' => 'required',
             'publicado' => 'nullable|boolean'
@@ -153,7 +154,7 @@ class DocumentoCopladepController extends Controller
             'anio.digits' => 'El año debe tener exactamente cuatro dígitos',
             'anio.integer' => 'El año debe ser un número entero',
             'anio.min' => 'El año no puede ser menor a 2010',
-            'anio.max' => 'El año no puede ser mayor al año actual',
+            'anio.max' => 'El año no puede ser mayor a ' . $anioMaximo,
 
             'ruta_documento.mimes' => 'El archivo debe ser PDF (Formato de documento portátil)',
             'ruta_documento.max' => 'El archivo no puede pesar más de 50 MB',
